@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hakob Hakobyan — Senior Software Engineer</title>
+  <meta name="description" content="Senior Software Engineer in Yerevan, Armenia — distributed systems, search, and cloud services on the JVM, with a PhD in laser physics. CV of Hakob Hakobyan." />
+  <meta property="og:title" content="Hakob Hakobyan — Senior Software Engineer" />
+  <meta property="og:description" content="Distributed systems, search, and cloud services — with a PhD in laser physics. Ten-plus years of backend engineering." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0e0c" />
+  <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b100d'/><rect x='37' y='16' width='7' height='32' fill='none' stroke='%232a3a31' stroke-width='1.5' stroke-dasharray='3 3'/><path d='M6 32h52' stroke='%233dffa6' stroke-width='3' stroke-linecap='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300;1,400&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <a class="mark mono" href="#top" aria-label="Back to top">HH</a>
+    <nav class="mono" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="head-mail mono" href="mailto:hakob.hakobyan173@gmail.com">hakob.hakobyan173@gmail.com</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <p class="kicker mono">Senior Software Engineer — Backend &amp; Distributed Systems</p>
+      <h1 class="hero-name">Hakob<br /><span class="ital">Hakobyan</span><span class="dot">.</span></h1>
+
+      <div class="hero-grid">
+        <p class="lede">
+          Ten-plus years of building backend systems that behave predictably under
+          pressure — distributed services, search, and cloud platforms on the JVM.
+          Trained as a doctor of laser physics, I bring the lab’s discipline to
+          software: <em>model carefully, measure everything, trust the data.</em>
+        </p>
+        <ul class="meta">
+          <li><span class="mono">location</span><span>Yerevan, Armenia · UTC+4</span></li>
+          <li><span class="mono">current</span><span>EPAM Systems — Senior Software Engineer</span></li>
+          <li><span class="mono">focus</span><span>Distributed systems · Search · ML &amp; NLP</span></li>
+          <li><span class="mono">contact</span><span><a href="mailto:hakob.hakobyan173@gmail.com">email</a> · <a href="https://www.linkedin.com/in/hakob-hakobyan-332b4a64" target="_blank" rel="noopener">linkedin ↗</a></span></li>
+        </ul>
+      </div>
+
+      <figure class="tunnel" role="img" aria-label="Diagram: two counter-propagating waves meet a potential barrier; one is fully transmitted, the other fully reflected.">
+        <svg viewBox="0 0 1100 190" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(232,236,233,0.16)" stroke-width="1" />
+            </pattern>
+            <filter id="beamGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="1100" height="190">
+              <feGaussianBlur stdDeviation="2.6" result="b" />
+              <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+
+          <!-- barrier -->
+          <g class="fade f-bar">
+            <rect x="629" y="28" width="22" height="128" fill="url(#hatch)" stroke="rgba(232,236,233,0.25)" stroke-width="1" stroke-dasharray="3 3" />
+            <text class="lbl" x="640" y="16" text-anchor="middle">V₀ · barrier</text>
+          </g>
+
+          <!-- green wave: total transmission -->
+          <line class="draw d-a beam-line" x1="24" y1="78" x2="629" y2="78" pathLength="1" filter="url(#beamGlow)" />
+          <line class="fade f-a evan" x1="629" y1="78" x2="651" y2="78" />
+          <line class="draw d-b beam-line" x1="651" y1="78" x2="1056" y2="78" pathLength="1" filter="url(#beamGlow)" />
+          <path class="fade f-b arrow-g" d="M1056 73.2 L1067 78 L1056 82.8 Z" />
+          <text class="lbl lbl-g fade f-b" x="24" y="62" text-anchor="start">ψ₁ →</text>
+          <text class="lbl lbl-g fade f-b" x="1067" y="62" text-anchor="end">T → 1</text>
+
+          <!-- red wave: total reflection -->
+          <line class="fade f-c red-in" x1="1056" y1="122" x2="657" y2="122" />
+          <path class="fade f-d red-arc" d="M657 122 C 645 122, 645 146, 657 146" />
+          <line class="draw d-c red-out" x1="657" y1="146" x2="1056" y2="146" pathLength="1" />
+          <path class="fade f-e arrow-r" d="M1056 141.2 L1067 146 L1056 150.8 Z" />
+          <text class="lbl lbl-r fade f-c" x="1067" y="110" text-anchor="end">← ψ₂</text>
+          <text class="lbl lbl-r fade f-e" x="1067" y="168" text-anchor="end">R → 1</text>
+        </svg>
+        <figcaption class="mono">
+          fig. 1 — one wave transmits completely while its counter-propagating pair
+          reflects. From my doctoral research on quantum tunneling.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section">
+      <header class="section-head" data-num="01" data-reveal>
+        <p class="kicker mono">01 / Career</p>
+        <h2>Experience</h2>
+      </header>
+
+      <ol class="timeline">
+        <li class="entry current" data-reveal>
+          <div class="when mono">
+            Nov 2020 — Present
+            <span class="dur">5 yrs 8 mos</span>
+            <span class="now-badge">current</span>
+          </div>
+          <div class="what">
+            <h3>Senior Software Engineer <span class="org">· EPAM Systems</span></h3>
+            <p>
+              Senior engineer on distributed backend platforms for enterprise clients —
+              reactive services built on Vert.x, Spring Boot microservices, and
+              Elasticsearch-powered search and analytics at scale.
+            </p>
+            <ul class="tags mono">
+              <li>Vert.x</li><li>Spring Boot</li><li>Elasticsearch</li><li>Distributed systems</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="entry" data-reveal>
+          <div class="when mono">
+            Nov 2019 — May 2021
+            <span class="dur">1 yr 7 mos · part-time</span>
+          </div>
+          <div class="what">
+            <h3>Co-Founder <span class="org">· SPOK</span></h3>
+            <p>
+              Co-founded an NLP startup and owned its architecture end to end —
+              leading a team of two engineers and an NLP expert from first commit
+              to working product.
+            </p>
+            <ul class="tags mono">
+              <li>NLP</li><li>Architecture</li><li>Team leadership</li><li>Databases</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="entry" data-reveal>
+          <div class="when mono">
+            May 2020 — Nov 2020
+            <span class="dur">7 mos</span>
+          </div>
+          <div class="what">
+            <h3>Senior Software Engineer <span class="org">· Inecobank CJSC</span></h3>
+            <p>
+              Backend engineering in digital banking — distributed services,
+              production debugging, and systems hardening.
+            </p>
+            <ul class="tags mono">
+              <li>Distributed systems</li><li>Debugging</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="entry" data-reveal>
+          <div class="when mono">
+            Mar 2018 — May 2020
+            <span class="dur">2 yrs 3 mos</span>
+          </div>
+          <div class="what">
+            <h3>Software Engineer <span class="org">· SFL (We Do Software!)</span></h3>
+            <p>
+              Built distributed backend systems across client projects of every
+              shape — the years that turned debugging into a reflex.
+            </p>
+            <ul class="tags mono">
+              <li>Distributed systems</li><li>Debugging</li><li>Software development</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="entry" data-reveal>
+          <div class="when mono">
+            Oct 2015 — Mar 2018
+            <span class="dur">2 yrs 6 mos</span>
+          </div>
+          <div class="what">
+            <h3>Software Developer <span class="org">· IPclub</span></h3>
+            <p>
+              First production role — software development, troubleshooting, and the
+              unglamorous work of keeping systems alive.
+            </p>
+            <ul class="tags mono">
+              <li>Development</li><li>Troubleshooting</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ RESEARCH & EDUCATION ============ -->
+    <section id="research" class="section">
+      <header class="section-head" data-num="02" data-reveal>
+        <p class="kicker mono">02 / Before software</p>
+        <h2>Research &amp; education</h2>
+      </header>
+
+      <div class="research-grid">
+        <div class="degrees">
+          <article class="degree" data-reveal>
+            <h3>PhD — Laser Physics</h3>
+            <p class="mono dim">Yerevan State University · 2014 — 2017</p>
+            <p>Doctoral research on quantum tunneling of matter waves — the work behind fig. 1.</p>
+          </article>
+          <article class="degree" data-reveal data-delay="0.08">
+            <h3>MSc — Physics</h3>
+            <p class="mono dim">Yerevan State University · 2008 — 2014</p>
+            <p>Scientific Students Society · SPIE &amp; OSA student chapters.</p>
+          </article>
+        </div>
+
+        <article class="paper" data-reveal data-delay="0.12">
+          <p class="mono tag-line">publication — Proceedings of the NAS of Armenia · Physics</p>
+          <h3 class="paper-title">Total Transparency in Tunneling of Counter&#8209;Propagating Waves</h3>
+          <p class="abstract">
+            When matter waves strike a potential barrier from both sides at once,
+            interference permits a striking asymmetry: one incident wave passes
+            through completely while its counterpart is completely reflected. The
+            paper derives the conditions for this total transparency.
+          </p>
+          <p class="mono paper-foot">quantum tunneling · matter waves · interference</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <header class="section-head" data-num="03" data-reveal>
+        <p class="kicker mono">03 / Toolkit</p>
+        <h2>Skills</h2>
+      </header>
+
+      <figure class="spectrum" data-reveal aria-hidden="true">
+        <svg viewBox="0 0 1100 64" preserveAspectRatio="xMidYMid meet">
+          <line x1="20" y1="47" x2="1080" y2="47" class="axis" />
+          <g class="ticks">
+            <line x1="133.6" y1="47" x2="133.6" y2="52" /><text x="133.6" y="62" text-anchor="middle">450</text>
+            <line x1="322.9" y1="47" x2="322.9" y2="52" /><text x="322.9" y="62" text-anchor="middle">500</text>
+            <line x1="512.1" y1="47" x2="512.1" y2="52" /><text x="512.1" y="62" text-anchor="middle">550</text>
+            <line x1="701.4" y1="47" x2="701.4" y2="52" /><text x="701.4" y="62" text-anchor="middle">600</text>
+            <line x1="890.7" y1="47" x2="890.7" y2="52" /><text x="890.7" y="62" text-anchor="middle">650 nm</text>
+          </g>
+          <g class="lines">
+            <line x1="88"   y1="12" x2="88"   y2="47" stroke="rgba(232,236,233,0.18)" />
+            <line x1="198"  y1="12" x2="198"  y2="47" stroke="rgba(232,236,233,0.14)" />
+            <line x1="277"  y1="12" x2="277"  y2="47" stroke="rgba(191,255,224,0.25)" />
+            <line x1="361"  y1="12" x2="361"  y2="47" stroke="rgba(125,255,196,0.30)" />
+            <line x1="444"  y1="5"  x2="444"  y2="47" stroke="#3dffa6" stroke-width="2" class="line-532" />
+            <line x1="497"  y1="12" x2="497"  y2="47" stroke="rgba(125,255,196,0.32)" />
+            <line x1="580"  y1="12" x2="580"  y2="47" stroke="rgba(217,255,233,0.20)" />
+            <line x1="660"  y1="12" x2="660"  y2="47" stroke="rgba(255,210,122,0.30)" />
+            <line x1="747"  y1="12" x2="747"  y2="47" stroke="rgba(255,176,154,0.18)" />
+            <line x1="826"  y1="8"  x2="826"  y2="47" stroke="rgba(255,110,97,0.8)"  stroke-width="1.5" />
+            <line x1="913"  y1="12" x2="913"  y2="47" stroke="rgba(255,138,122,0.30)" />
+            <line x1="1057" y1="12" x2="1057" y2="47" stroke="rgba(255,90,79,0.22)" />
+          </g>
+          <text class="lbl-532" x="452" y="12" text-anchor="start">532 nm</text>
+          <text class="lbl-633" x="834" y="16" text-anchor="start">632.8</text>
+        </svg>
+        <figcaption class="mono">fig. 2 — emission spectrum. Decorative, but accurate.</figcaption>
+      </figure>
+
+      <div class="skill-groups">
+        <div class="skill-group" data-reveal>
+          <h3 class="mono">systems</h3>
+          <ul class="chips mono">
+            <li>Distributed Systems</li><li>Vert.x</li><li>Spring Boot</li>
+            <li>Elasticsearch</li><li>Databases</li><li>Cloud Application Development</li>
+          </ul>
+        </div>
+        <div class="skill-group" data-reveal data-delay="0.08">
+          <h3 class="mono">intelligence</h3>
+          <ul class="chips mono">
+            <li>Machine Learning</li><li>Natural Language Processing</li><li>Python</li>
+          </ul>
+        </div>
+        <div class="skill-group" data-reveal data-delay="0.16">
+          <h3 class="mono">craft</h3>
+          <ul class="chips mono">
+            <li>Debugging &amp; Troubleshooting</li><li>Application Development</li>
+            <li>Web Development</li><li>Custom Software Development</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="certs" data-reveal>
+        <span class="mono dim">certifications</span>
+        <p>
+          32 across machine learning, NLP, and software engineering — most recently
+          <em>Advanced NLP with Python</em> (2024) and <em>Applied ML: Ensemble Learning</em> (2024).
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ COMMUNITY ============ -->
+    <section id="community" class="section">
+      <header class="section-head" data-num="04" data-reveal>
+        <p class="kicker mono">04 / Off the bench</p>
+        <h2>Community &amp; languages</h2>
+      </header>
+
+      <div class="community-grid">
+        <div data-reveal>
+          <h3 class="mono group-label">volunteering</h3>
+          <div class="lead-row"><span>President — SPIE student chapter</span><i></i><span class="mono">2015 – 16</span></div>
+          <div class="lead-row"><span>Treasurer — The Optical Society (OSA)</span><i></i><span class="mono">2014 – 15</span></div>
+        </div>
+        <div data-reveal data-delay="0.08">
+          <h3 class="mono group-label">languages</h3>
+          <div class="lead-row"><span>Armenian</span><i></i><span class="mono">native</span></div>
+          <div class="lead-row"><span>English</span><i></i><span class="mono">professional</span></div>
+          <div class="lead-row"><span>Russian</span><i></i><span class="mono">proficient</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <footer id="contact" class="footer">
+      <p class="kicker mono" data-reveal>05 / Contact</p>
+      <h2 class="cta" data-reveal data-delay="0.06">Open to interesting<br /><span class="ital">problems.</span></h2>
+      <p class="cta-sub" data-reveal data-delay="0.12">
+        Currently Senior Software Engineer at EPAM Systems, Yerevan.
+        For roles, collaborations, or a good physics argument —
+      </p>
+      <div class="cta-links" data-reveal data-delay="0.18">
+        <a class="cta-mail" href="mailto:hakob.hakobyan173@gmail.com">hakob.hakobyan173@gmail.com</a>
+        <a class="cta-li mono" href="https://www.linkedin.com/in/hakob-hakobyan-332b4a64" target="_blank" rel="noopener">linkedin ↗</a>
+      </div>
+
+      <div class="footer-bar mono">
+        <span>© 2026 Hakob Hakobyan</span>
+        <span class="wl">λ = 532 nm · built with coherent light</span>
+        <a href="#top">top ↑</a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
