@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hakob Hakobyan — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #161a16;
+    --ink-soft: #3d453d;
+    --ink-faint: #79827a;
+    --green: #0c7a42;        /* 532 nm, print-dark */
+    --green-bright: #2ec977;
+    --red: #b23a2e;          /* 632.8 nm, print-dark */
+    --rule: #dde2dd;
+    --chip: #f3f5f3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page { size: A4; margin: 0; }
+
+  html, body {
+    background: #fff;
+    color: var(--ink);
+    font-family: 'Spectral', Georgia, serif;
+    font-size: 9.2pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 15mm 17mm 16mm;
+    position: relative;
+    break-after: page;
+  }
+  .page:last-child { break-after: auto; }
+
+  .mono {
+    font-family: 'Fragment Mono', 'Courier New', monospace;
+  }
+
+  /* ---------- header ---------- */
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; }
+
+  h1 {
+    font-size: 25pt;
+    font-weight: 500;
+    letter-spacing: .01em;
+    line-height: 1.05;
+  }
+  h1 .dot { color: var(--green); }
+
+  .role-line {
+    margin-top: 2.2mm;
+    font-size: 10.5pt;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+  .role-line b { font-weight: 600; font-style: normal; color: var(--ink); }
+
+  .head-contact {
+    text-align: right;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 7pt;
+    line-height: 2;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .head-contact a { color: var(--ink-soft); text-decoration: none; }
+  .head-contact .k { color: var(--ink-faint); }
+
+  /* laser rule */
+  .beam {
+    margin: 5mm 0 6mm;
+    position: relative;
+    height: 6px;
+  }
+  .beam .line {
+    position: absolute; left: 0; right: 0; top: 2px; height: 1.6px;
+    background: linear-gradient(90deg, var(--green) 0%, var(--green-bright) 55%, var(--green) 100%);
+    border-radius: 1px;
+  }
+  .beam .node {
+    position: absolute; top: 0; left: 0;
+    width: 6px; height: 6px;
+    background: #fff;
+    border: 1.4px solid var(--green);
+    transform: rotate(45deg);
+  }
+  .beam .tick-532 { position: absolute; top: -1px; left: 61%; width: 2.4px; height: 8px; background: var(--green-bright); }
+  .beam .tick-633 { position: absolute; top: 0; left: 78%; width: 1.6px; height: 6px; background: var(--red); opacity: .85; }
+  .beam .lambda {
+    position: absolute; right: 0; top: -3.2mm;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 6pt; letter-spacing: .12em; color: var(--ink-faint);
+  }
+
+  .summary {
+    font-size: 9.7pt;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 168mm;
+  }
+  .summary em { color: var(--ink); }
+
+  /* ---------- sections ---------- */
+  section { margin-top: 6mm; }
+
+  .sec-head {
+    display: flex; align-items: center; gap: 3mm;
+    margin-bottom: 3.2mm;
+    break-after: avoid;
+  }
+  .sec-head .no {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 7.2pt; letter-spacing: .22em;
+    color: var(--green);
+    white-space: nowrap;
+  }
+  .sec-head .no::before {
+    content: "";
+    display: inline-block;
+    width: 7mm; height: 1.2px;
+    background: var(--green);
+    margin-right: 3mm;
+    vertical-align: middle;
+  }
+  .sec-head .fill { flex: 1; height: 1px; background: var(--rule); }
+
+  /* skills */
+  .skill-row {
+    display: grid;
+    grid-template-columns: 35mm 1fr;
+    gap: 4mm;
+    padding: 1.4mm 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .skill-row:last-child { border-bottom: 0; }
+  .skill-row .lbl {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 6.8pt; letter-spacing: .14em;
+    color: var(--ink-faint);
+    padding-top: .8mm;
+  }
+  .skill-row .val { font-size: 9.4pt; color: var(--ink); }
+  .skill-row .val .sep { color: var(--green); }
+
+  /* experience entries */
+  .entry {
+    display: grid;
+    grid-template-columns: 35mm 1fr;
+    gap: 4mm;
+    padding: 2.7mm 0;
+    border-bottom: 1px solid var(--rule);
+    break-inside: avoid;
+  }
+  .entry:last-of-type { border-bottom: 0; }
+
+  .entry .meta { position: relative; padding-left: 4.4mm; }
+  .entry .meta::before {
+    content: "";
+    position: absolute; left: 0; top: 1.9mm;
+    width: 4.6px; height: 4.6px;
+    background: #fff;
+    border: 1.2px solid var(--ink-faint);
+    transform: rotate(45deg);
+  }
+  .entry.current .meta::before { background: var(--green-bright); border-color: var(--green); }
+
+  .entry .dates {
+    font-family: 'Fragment Mono', monospace;
+    font-size: 6.6pt; line-height: 1.7;
+    color: var(--ink-soft);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .entry .client {
+    margin-top: 1.4mm;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 6.4pt; line-height: 1.7;
+    letter-spacing: .06em;
+    color: var(--ink-faint);
+  }
+  .entry.current .badge {
+    display: inline-block;
+    margin-top: 1.6mm;
+    padding: .4mm 1.8mm .5mm;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 5.8pt; letter-spacing: .18em;
+    color: #fff; background: var(--green);
+    border-radius: 1px;
+  }
+
+  .entry h3 { font-size: 11.5pt; font-weight: 600; line-height: 1.25; }
+  .entry h3 .org { font-weight: 400; font-style: italic; color: var(--ink-soft); }
+  .entry .lede {
+    margin-top: .8mm;
+    font-size: 9.4pt; font-style: italic;
+    color: var(--ink-soft);
+  }
+  .entry ul { margin-top: 1.4mm; list-style: none; }
+  .entry li {
+    position: relative;
+    padding-left: 4.2mm;
+    margin-top: .9mm;
+    color: var(--ink);
+  }
+  .entry li::before {
+    content: "—";
+    position: absolute; left: 0;
+    color: var(--green);
+  }
+  .entry .tech {
+    margin-top: 1.8mm;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 6.6pt; line-height: 1.7;
+    letter-spacing: .03em;
+    color: var(--ink-faint);
+  }
+  .entry .tech b { font-weight: 400; color: var(--green); letter-spacing: .14em; }
+
+  /* education / certs */
+  .edu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+  }
+  .edu .card {
+    border: 1px solid var(--rule);
+    border-left: 2.4px solid var(--green);
+    padding: 3.4mm 4.2mm 3.6mm;
+  }
+  .edu h3 { font-size: 10.5pt; font-weight: 600; line-height: 1.3; }
+  .edu .sub { margin-top: .8mm; font-size: 8.8pt; font-style: italic; color: var(--ink-soft); }
+  .edu .inst {
+    margin-top: 1.6mm;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 6.6pt; letter-spacing: .06em;
+    color: var(--ink-faint);
+  }
+
+  .cert {
+    display: flex; align-items: baseline; gap: 3mm;
+    font-size: 9.4pt;
+  }
+  .cert .yr { font-family: 'Fragment Mono', monospace; font-size: 7pt; color: var(--ink-faint); }
+
+  /* footer strip on each page */
+  .pagefoot {
+    position: absolute;
+    left: 17mm; right: 17mm; bottom: 7mm;
+    display: flex; justify-content: space-between;
+    font-family: 'Fragment Mono', monospace;
+    font-size: 6pt; letter-spacing: .12em;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--rule);
+    padding-top: 2mm;
+  }
+  .pagefoot .g { color: var(--green); }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<div class="page">
+  <header class="head">
+    <div>
+      <h1>Hakob Hakobyan<span class="dot">.</span></h1>
+      <p class="role-line"><b>Senior Software Engineer</b> — Java · Cloud · Microservices · AI</p>
+    </div>
+    <div class="head-contact">
+      <div><span class="k">mail&nbsp;&nbsp;</span><a href="mailto:hakob.hakobyan173@gmail.com">hakob.hakobyan173@gmail.com</a></div>
+      <div><span class="k">link&nbsp;&nbsp;</span><a href="https://linkedin.com/in/hakob-hakobyan-332b4a64">linkedin.com/in/hakob-hakobyan-332b4a64</a></div>
+      <div><span class="k">base&nbsp;&nbsp;</span>Yerevan, Armenia · UTC+4</div>
+    </div>
+  </header>
+
+  <div class="beam">
+    <span class="node"></span>
+    <span class="line"></span>
+    <span class="tick-532"></span>
+    <span class="tick-633"></span>
+    <span class="lambda">&lambda; = 532 nm</span>
+  </div>
+
+  <p class="summary">Senior Software Engineer with <em>10+ years of experience</em> building complex
+  distributed enterprise applications. Expert in Java, the Spring ecosystem, AWS, microservices
+  architecture, DDD, and reactive programming. Skilled in AI technologies and cloud infrastructure.
+  Delivered high-impact solutions across fintech, healthcare, e-commerce, and media for clients
+  including <em>Thomson Reuters</em> and <em>Johnson &amp; Johnson</em>.</p>
+
+  <section>
+    <div class="sec-head"><span class="no">01 / TECHNICAL SKILLS</span><span class="fill"></span></div>
+    <div class="skill-row"><span class="lbl">LANGUAGES</span><span class="val">Java 8/11 <span class="sep">·</span> Kotlin <span class="sep">·</span> Python <span class="sep">·</span> JavaScript <span class="sep">·</span> TypeScript</span></div>
+    <div class="skill-row"><span class="lbl">FRAMEWORKS</span><span class="val">Spring Boot <span class="sep">·</span> Spring WebFlux <span class="sep">·</span> Spring MVC <span class="sep">·</span> Spring Data <span class="sep">·</span> Hibernate <span class="sep">·</span> Vert.x <span class="sep">·</span> RxJava <span class="sep">·</span> gRPC <span class="sep">·</span> GraphQL <span class="sep">·</span> Angular</span></div>
+    <div class="skill-row"><span class="lbl">CLOUD &amp; DEVOPS</span><span class="val">AWS (EC2, S3, Lambda, EKS, ECS, DynamoDB) <span class="sep">·</span> Azure <span class="sep">·</span> Docker <span class="sep">·</span> Kubernetes <span class="sep">·</span> Terraform <span class="sep">·</span> Jenkins <span class="sep">·</span> CI/CD</span></div>
+    <div class="skill-row"><span class="lbl">DATA</span><span class="val">PostgreSQL <span class="sep">·</span> MySQL <span class="sep">·</span> MongoDB <span class="sep">·</span> Elasticsearch <span class="sep">·</span> Redis <span class="sep">·</span> DynamoDB <span class="sep">·</span> Kafka <span class="sep">·</span> RabbitMQ <span class="sep">·</span> ActiveMQ</span></div>
+    <div class="skill-row"><span class="lbl">ARCHITECTURE</span><span class="val">Microservices <span class="sep">·</span> DDD <span class="sep">·</span> CQRS <span class="sep">·</span> Event Sourcing <span class="sep">·</span> REST API <span class="sep">·</span> GraphQL <span class="sep">·</span> Reactive</span></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">02 / PROFESSIONAL EXPERIENCE</span><span class="fill"></span></div>
+
+    <div class="entry current">
+      <div class="meta">
+        <div class="dates">Jan 2026 — Present</div>
+        <div class="client">EPAM → THOMSON REUTERS<br>NEWS &amp; MEDIA</div>
+        <span class="badge">CURRENT</span>
+      </div>
+      <div>
+        <h3>Key Engineer <span class="org">· Reuters News platforms</span></h3>
+        <p class="lede">reuters.com, Reuters Connect, and WNEC.</p>
+        <ul>
+          <li>Develop and ship new features enhancing platform functionality and user experience.</li>
+          <li>Diagnose and resolve software issues, ensuring application stability at scale.</li>
+          <li>Collaborate with cross-functional teams delivering solutions aligned with project goals.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">
+        <div class="dates">Jan 2025 — Jan 2026</div>
+        <div class="client">EPAM → THOMSON REUTERS<br>MODERNIZATION</div>
+      </div>
+      <div>
+        <h3>Software Engineer <span class="org">· Wire API modernization</span></h3>
+        <p class="lede">Led discovery for sunsetting the legacy Wire API powering video on reuters.com and mobile apps.</p>
+        <ul>
+          <li>Documented the Wire API landscape and proposed the replacement architecture.</li>
+          <li>Collaborated with Reuters.com, Mobile, and Content Source &amp; Ingest teams on the modernization roadmap.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">
+        <div class="dates">Aug 2021 — Jan 2025</div>
+        <div class="client">EPAM → THOMSON REUTERS<br>SEARCH</div>
+      </div>
+      <div>
+        <h3>Software Engineer <span class="org">· Emerald Search</span></h3>
+        <p class="lede">Search infrastructure and APIs for content discovery.</p>
+        <ul>
+          <li>Developed features and integrated GraphQL APIs across teams.</li>
+          <li>Configured cloud infrastructure using Terraform (Lambda, ECS, EC2, DynamoDB).</li>
+          <li>Conducted code reviews and maintained quality standards.</li>
+        </ul>
+        <p class="tech"><b>TECH</b> — Terraform · GraphQL · Vert.x · AWS Lambda · Apollo Server · ECS · Elasticsearch · DynamoDB</p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="pagefoot">
+    <span>HAKOB HAKOBYAN <span class="g">·</span> SENIOR SOFTWARE ENGINEER</span>
+    <span>PAGE 1 / 2</span>
+  </div>
+</div>
+
+<!-- ============ PAGE 2 ============ -->
+<div class="page">
+
+  <section style="margin-top: 0;">
+    <div class="sec-head"><span class="no">02 / PROFESSIONAL EXPERIENCE — CONTINUED</span><span class="fill"></span></div>
+
+    <div class="entry">
+      <div class="meta">
+        <div class="dates">Nov 2020 — Aug 2021</div>
+        <div class="client">EPAM → JOHNSON &amp; JOHNSON<br>HEALTHCARE</div>
+      </div>
+      <div>
+        <h3>Software Engineer <span class="org">· MyACUVUE loyalty platform</span></h3>
+        <p class="lede">Consumer and professional components of the global loyalty platform.</p>
+        <ul>
+          <li>Built microservices for analytics, GraphQL APIs, and Flowable BPMN workflows.</li>
+          <li>Refactored legacy code and implemented event-driven architecture with Kafka.</li>
+        </ul>
+        <p class="tech"><b>TECH</b> — Spring Boot · WebFlux · Kafka · Flowable · GraphQL · Hibernate · Elasticsearch · PostgreSQL</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">
+        <div class="dates">Nov 2019 — Jul 2021</div>
+        <div class="client">SPOK<br>AI LANGUAGE TUTOR</div>
+      </div>
+      <div>
+        <h3>Full-Stack Engineer / Architect <span class="org">· sole engineer</span></h3>
+        <p class="lede">Built an AI-powered English learning app from the ground up.</p>
+        <ul>
+          <li>Designed the architecture, Dockerized the apps, and deployed on Kubernetes.</li>
+          <li>Integrated Rasa NLU for conversational AI; built the Android MVP with Kotlin &amp; Coroutines.</li>
+          <li>Integrated Google Speech-to-Text, Translation, and Text-to-Speech APIs.</li>
+        </ul>
+        <p class="tech"><b>TECH</b> — Spring WebFlux · MongoDB · Rasa NLU · Kotlin · Android · Kubernetes · AWS · Google APIs</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">
+        <div class="dates">Apr 2020 — Oct 2020</div>
+        <div class="client">INECOBANK<br>FINTECH / BANKING</div>
+      </div>
+      <div>
+        <h3>Software Engineer <span class="org">· payments &amp; mobile banking</span></h3>
+        <p class="lede">Payment systems for Armenia&rsquo;s leading tech-focused bank.</p>
+        <ul>
+          <li>Built APIs for external order management in the IPay payment gateway.</li>
+          <li>Developed microservices for QR-based payments (Inecopay).</li>
+        </ul>
+        <p class="tech"><b>TECH</b> — Spring Boot · WebFlux · RxJava · Kubernetes · Docker · Oracle · ActiveMQ</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">
+        <div class="dates">Feb 2018 — May 2020</div>
+        <div class="client">GREETZ<br>E-COMMERCE · NETHERLANDS</div>
+      </div>
+      <div>
+        <h3>Software Engineer <span class="org">· personalized gifts platform</span></h3>
+        <p class="lede">Microservices for one of the Netherlands&rsquo; leading personalized gift shops.</p>
+        <ul>
+          <li>Built microservices with Axon Framework using DDD, CQRS, and Event Sourcing.</li>
+          <li>Integrated payment services (Buckaroo, Adyen) and set up CI/CD pipelines.</li>
+        </ul>
+        <p class="tech"><b>TECH</b> — Spring Boot · Axon Framework · gRPC · JMS · Elasticsearch · Consul · CircleCI · MySQL</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">
+        <div class="dates">Nov 2016 — Feb 2018</div>
+        <div class="client">IPC<br>ROCKET TAXI APP</div>
+      </div>
+      <div>
+        <h3>Android &amp; Backend Developer <span class="org">· ride-hailing</span></h3>
+        <ul>
+          <li>Built custom UI/animations and real-time car tracking with Google &amp; Yandex Maps.</li>
+          <li>Integrated a POS payment system for card transactions.</li>
+        </ul>
+        <p class="tech"><b>TECH</b> — Android · RxJava · Spring Data · Google Maps · Firebase · PostgreSQL · Kubernetes</p>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="meta">
+        <div class="dates">Sep 2014 — Nov 2016</div>
+        <div class="client">INSCOPE LLC<br>SOFTWARE OUTSOURCING</div>
+      </div>
+      <div>
+        <h3>Software Developer <span class="org">· web platforms</span></h3>
+        <ul>
+          <li>Created a website generator hosting sites from templates; built admin panels for clients.</li>
+        </ul>
+        <p class="tech"><b>TECH</b> — PHP (Laravel) · AngularJS · JavaScript · jQuery · MySQL · PostgreSQL · MongoDB</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">03 / EDUCATION &amp; CERTIFICATIONS</span><span class="fill"></span></div>
+    <div class="edu">
+      <div class="card">
+        <h3>M.Sc. Physics</h3>
+        <p class="sub">Quantum Optics &amp; Atomic Interferometers</p>
+        <p class="inst">YEREVAN STATE UNIVERSITY · FACULTY OF PHYSICS, LASER PHYSICS</p>
+      </div>
+      <div class="card">
+        <h3>B.Sc. Physics</h3>
+        <p class="inst">YEREVAN STATE UNIVERSITY · FACULTY OF PHYSICS, LASER PHYSICS</p>
+      </div>
+    </div>
+    <p class="cert" style="margin-top: 3.2mm;"><span class="yr" style="color: var(--green); letter-spacing: .14em;">CERT</span><span>EPAM — AI Literacy Program</span><span class="yr">2024</span></p>
+  </section>
+
+  <div class="pagefoot">
+    <span>HAKOB HAKOBYAN <span class="g">·</span> SENIOR SOFTWARE ENGINEER</span>
+    <span>PAGE 2 / 2</span>
+  </div>
+</div>
+
+</body>
+</html>

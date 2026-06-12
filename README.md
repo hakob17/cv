@@ -15,6 +15,17 @@ An "optical bench" theme drawn from my doctoral work in laser physics:
 - Type: [Spectral](https://fonts.google.com/specimen/Spectral) +
   [Fragment Mono](https://fonts.google.com/specimen/Fragment+Mono).
 
+## PDF
+
+[`Hakob_Hakobyan_CV.pdf`](Hakob_Hakobyan_CV.pdf) is generated from
+[`cv-print.html`](cv-print.html) (a light, A4 print counterpart to the site):
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless=new --no-pdf-header-footer --virtual-time-budget=15000 \
+  --print-to-pdf="Hakob_Hakobyan_CV.pdf" "file://$PWD/cv-print.html"
+```
+
 ## Local preview
 
 ```sh
